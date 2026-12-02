@@ -1,0 +1,40 @@
+{
+  "name": "opencode-postyard",
+  "version": "0.1.0",
+  "description": "Connect OpenCode to your Postyard mailboxes. The agent reads mail and writes drafts you review.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/opencode-plugin/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/opencode-plugin.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "email",
+    "mcp",
+    "drafts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/index.ts"
+  },
+  "files": [
+    "src/index.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/*.test.ts",
+    "prepublishOnly": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json README.md"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "1.19.6",
+    "@opencode/plugin": "2.4.3",
+    "@types/node": "24.10.1",
+    "typescript": "7.0.2"
+  }
+}
